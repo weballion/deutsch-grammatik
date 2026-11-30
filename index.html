@@ -101,7 +101,7 @@ label{display:flex;gap:8px;align-items:center}input[type=checkbox]{width:18px;he
 @media(prefers-reduced-motion:reduce){.opt.ok{animation:none}}
 input[type=text],textarea{width:100%;font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:var(--radius);padding:11px;caret-color:var(--tx)}
 .fb{margin-top:14px;padding:12px;border-radius:var(--radius);font-size:15px;box-shadow:var(--shadow)}.fb.ok{background:var(--okbg);color:var(--ok)}.fb.bad{background:var(--badbg);color:var(--bad)}
-.fb .h{color:var(--tx);font-size:14px;margin-top:6px}.fb a{color:var(--tx);text-decoration:underline;cursor:pointer;font-size:14px;display:inline-block;margin-top:8px}
+.fb .h{color:var(--tx);font-size:14px;margin-top:6px;white-space:pre-line}.fb a{color:var(--tx);text-decoration:underline;cursor:pointer;font-size:14px;display:inline-block;margin-top:8px}
 button.pri.stick{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2;margin-top:16px}button.pri.stuck{outline:12px solid var(--halo,var(--card))}html[data-theme="liquid"] button.pri.stuck{background:linear-gradient(135deg,#44a0a1 0%,#2e5eaf 100%)}
 .gram{color:var(--tx);font-size:14px}.gg{margin-top:8px;padding:8px 10px;border-radius:10px;border:1px solid var(--bd)}.gg dl{display:grid;grid-template-columns:auto 1fr;gap:1px 10px;margin:4px 0 0}.gg dt{color:var(--tx2)}.gg dd{margin:0}.gw{color:var(--tx2);margin-top:4px;font-size:13px}
 .trin{margin:8px 0 16px;animation:trIn .25s ease}
@@ -171,7 +171,7 @@ input:disabled,textarea:disabled{-webkit-text-fill-color:currentColor;opacity:1}
 <script>window.goatcounter={path:function(){var w=window.Telegram&&Telegram.WebApp;return w&&w.initData?'/tg':'/web'}}</script>
 <script data-goatcounter="https://deutsch-grammatik.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>
-var APP_VERSION='v0.65';
+var APP_VERSION='v0.66';
 var TYPE={uk:{choice:"Вибір відповіді",fill:"Вставити слово",fix:"Виправити помилку",translate:"Переклад UA → DE",build:"Скласти речення",combine:"Об’єднати / перетворити",reflexive:"Займенник і прийменник"},ru:{choice:"Выбор ответа",fill:"Вставить слово",fix:"Исправить ошибку",translate:"Перевод RU → DE",build:"Составить предложение",combine:"Объединить / преобразовать",reflexive:"Местоимение и предлог"}};
 var FREE={fix:1,translate:1,build:1,combine:1};
 var TSH={uk:{choice:'вибір',fill:'вставити',fix:'виправити',translate:'переклад',build:'скласти',combine:'об’єднати',reflexive:'займенник+прийменник'},ru:{choice:'выбор',fill:'вставить',fix:'исправить',translate:'перевод',build:'составить',combine:'объединить',reflexive:'местоимение+предлог'}};
