@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="uk" translate="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="uk" translate="no" data-theme="aurora"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Deutsch: Übungen</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -185,7 +185,7 @@ input:disabled,textarea:disabled{-webkit-text-fill-color:currentColor;opacity:1}
 <script>window.goatcounter={path:function(){var w=window.Telegram&&Telegram.WebApp;return w&&w.initData?'/tg':'/web'}}</script>
 <script data-goatcounter="https://deutsch-grammatik.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>
-var APP_VERSION='v0.69';
+var APP_VERSION='v0.70';
 var TYPE={uk:{choice:"Вибір відповіді",fill:"Вставити слово",fix:"Виправити помилку",translate:"Переклад UA → DE",build:"Скласти речення",combine:"Об’єднати / перетворити",reflexive:"Займенник і прийменник"},ru:{choice:"Выбор ответа",fill:"Вставить слово",fix:"Исправить ошибку",translate:"Перевод RU → DE",build:"Составить предложение",combine:"Объединить / преобразовать",reflexive:"Местоимение и предлог"}};
 var FREE={fix:1,translate:1,build:1,combine:1};
 var TSH={uk:{choice:'вибір',fill:'вставити',fix:'виправити',translate:'переклад',build:'скласти',combine:'об’єднати',reflexive:'займенник+прийменник'},ru:{choice:'выбор',fill:'вставить',fix:'исправить',translate:'перевод',build:'составить',combine:'объединить',reflexive:'местоимение+предлог'}};
@@ -267,7 +267,7 @@ uk:{
  infoOtherH:'Інше',
  infoOther1:'Кнопки ä ö ü ß під полем введення включаються в налаштуваннях. Налаштування і прогрес зберігаються автоматично в хмарі Telegram (Cloud Storage), на цьому ж акаунті вони доступні з будь-якого пристрою. У браузері (поза Telegram) прогрес зберігається лише в цьому браузері на цьому пристрої.',
  infoOther2:'Мова інтерфейсу визначається мовою Telegram (у браузері — мовою браузера); змінити її вручну можна в налаштуваннях (Українська/Русский). Анонімно рахується лише кількість відкриттів застосунку (GoatCounter, без cookies).',
- infoOther3:'Дизайн у налаштуваннях — «Темна», «Світла», «Glass», «Aurora» або «Grid»: змінюється лише оформлення (кольори, скруглення, тіні, розмитий фон), логіка і екрани ті самі. «Темна» підлаштовується під тему телефону (світла чи темна), «Світла», «Glass», «Aurora» і «Grid» завжди зберігають свою палітру, незалежно від теми телефону.',
+ infoOther3:'Дизайн у налаштуваннях — «Темна», «Світла», «Glass», «Aurora» або «Grid»: змінюється лише оформлення (кольори, скруглення, тіні, розмитий фон), логіка і екрани ті самі. За замовчуванням — «Aurora». «Темна» підлаштовується під тему телефону (світла чи темна), «Світла», «Glass», «Aurora» і «Grid» завжди зберігають свою палітру, незалежно від теми телефону.',
  infoUpdated:'Опис оновлено: 06.12.2026.',
  bankUpdated:function(d){return 'Банк оновлено: '+d},
  understood:'Зрозуміло',
@@ -385,7 +385,7 @@ ru:{
  infoOtherH:'Прочее',
  infoOther1:'Кнопки ä ö ü ß под полем ввода включаются в настройках. Настройки и прогресс сохраняются автоматически в облаке Telegram (Cloud Storage), на этом же аккаунте они доступны с любого устройства. В браузере (вне Telegram) прогресс сохраняется только в этом браузере на этом устройстве.',
  infoOther2:'Язык интерфейса определяется языком Telegram (в браузере — языком браузера); изменить его вручную можно в настройках (Українська/Русский). Анонимно считается только число открытий приложения (GoatCounter, без cookies).',
- infoOther3:'Дизайн в настройках — «Тёмный», «Светлый», «Glass», «Aurora» или «Grid»: меняется только оформление (цвета, скругления, тени, размытый фон), логика и экраны те же. «Тёмный» подстраивается под тему телефона (светлая или тёмная), «Светлый», «Glass», «Aurora» и «Grid» всегда сохраняют свою палитру, независимо от темы телефона.',
+ infoOther3:'Дизайн в настройках — «Тёмный», «Светлый», «Glass», «Aurora» или «Grid»: меняется только оформление (цвета, скругления, тени, размытый фон), логика и экраны те же. По умолчанию — «Aurora». «Тёмный» подстраивается под тему телефона (светлая или тёмная), «Светлый», «Glass», «Aurora» и «Grid» всегда сохраняют свою палитру, независимо от темы телефона.',
  infoUpdated:'Описание обновлено: 06.12.2026.',
  bankUpdated:function(d){return 'Банк обновлён: '+d},
  understood:'Понятно',
@@ -436,7 +436,7 @@ var app=document.getElementById('app');
 var stickIO=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('stuck',e.intersectionRatio<1)})},{rootMargin:'0px 0px -13px 0px',threshold:1});
 new MutationObserver(function(){document.querySelectorAll('.stick:not([data-so])').forEach(function(b){b.dataset.so=1;stickIO.observe(b)})}).observe(app,{childList:true,subtree:true});
 function render(h){app.innerHTML=h;app.style.animation='none';app.offsetHeight;app.style.animation=''}
-var DATA=null,byId={},S=null,run=null,saved=null,P={},H=[],UM=false,THEME='classic',VIEW='home',LANG='uk';
+var DATA=null,byId={},S=null,run=null,saved=null,P={},H=[],UM=false,THEME='aurora',VIEW='home',LANG='uk';
 var LEVELS={a2b2:{file:'data/tasks.json',label:'B1–B2',setKey:'dg_set',runKey:'dg_run',progPre:'dg_prog_',seenPre:'dg_seen_',histKey:'dg_hist',wordsFile:'data/words_a2b2.json',wPre:'dg_ws_'},a1a2:{file:'data/tasks_a1a2.json',label:'A1–A2',setKey:'dg_set_a1a2',runKey:'dg_run_a1a2',progPre:'dg_prog_a1a2_',seenPre:'dg_seen_a1a2_',histKey:'dg_hist_a1a2',wordsFile:'data/words_a1a2.json',wPre:'dg_ws_a1a2_'}};
 var LEVEL='a2b2';
 var TG=window.Telegram&&window.Telegram.WebApp;
@@ -974,7 +974,7 @@ csGet(['dg_uml','dg_theme','dg_level','dg_lang','dg_wdir','dg_wmode'],function(r
  WMODE=res.dg_wmode=='type'?'type':'opt';
  WDIR=['to','from','mix'].indexOf(res.dg_wdir)>=0?res.dg_wdir:'mix';
  UM=res.dg_uml=='1';
- setTheme(['classic','lavender','liquid','aurora','grid'].indexOf(res.dg_theme)>=0?res.dg_theme:'classic');
+ setTheme(['classic','lavender','liquid','aurora','grid'].indexOf(res.dg_theme)>=0?res.dg_theme:'aurora');
  setLang(res.dg_lang=='ru'||res.dg_lang=='uk'?res.dg_lang:detectLang());
  LINK=linkGet();var lv=LINK&&LINK.lvl||(res.dg_level=='a1a2'?'a1a2':'a2b2');if(lv!=(res.dg_level||'a2b2'))csSet('dg_level',lv);
  loadLevel(lv,init);
