@@ -132,7 +132,7 @@
 | --- | --- | --- | --- | --- | --- |
 | A | Satzbau und TeKaMoLo | A2–B1 | ✓ (урезанно) | составить 4, исправить 2, перевод 4 | |
 | B | Präsens, Perfekt, Präteritum, Plusquamperfekt, Futur | A2–B1 | ✓ (урезанно) | вставить 3, выбор 2, преобразовать 2, перевод 3 | Präsens (сильные глаголы, отделяемые), haben/sein, Partizip II, Präteritum, Plusquamperfekt, Futur I (werden + инф.) |
-| C | Passiv | B1 | — | выбор 5, преобразовать 2, перевод 3 | werden + Partizip II, Perfekt ist … worden, с модальным; Konjunktiv II вынесен в O (задания C26–C49, C63–C70, C83–C97, C100 → O1–O48) |
+| C | Passiv | B1 | — | выбор 5, преобразовать 2, перевод 3 | werden + Partizip II, Präsens/Präteritum (heute/früher), Perfekt ist … worden, с модальным (Verbote mit dürfen), в придаточном (dass … getrunken wird), Passiv ↔ man; Konjunktiv II вынесен в O (задания C26–C49, C63–C70, C83–C97, C100 → O1–O48) |
 | D | Kasus: Präpositionen, Verben, Pronomen | A2–B1 | ✓ (урезанно) | вставить 6, выбор 2, исправить 1, перевод 1 | Nom/Akk/Dat, Wo/Wohin, Dat перед Akk; на A2–B2 ещё Genitiv (wegen/trotz/während/statt/innerhalb + Gen, «das Auto meines Vaters», D101–D120; на A1–A2 Genitiv нет); у каждого задания разбор `gram` с причиной падежа (`why`), раздел 5 |
 | E | Possessivartikel | A2 | ✓ | вставить 6, выбор 2, перевод 2 | euer → eure; у каждого задания разбор `gram` с владельцем (`own`), раздел 5 |
 | F | Reflexive Verben | B1 | — | вставить 4, выбор 4, перевод 2 | sich Akk/Dat (включая глаголы только с Dativ: kaufen/wünschen/aussuchen/vorstellen/vornehmen), da(r)-/wo(r)- |
