@@ -43,6 +43,7 @@ html[data-theme="aurora"] button.pri.stuck{outline-offset:0}
 html[data-theme="aurora"] small{font-size:11px;letter-spacing:.1em;font-weight:500}
 html[data-theme="aurora"] h1,html[data-theme="aurora"] h2{font-weight:300;letter-spacing:-.01em}
 html[data-theme="grid"] body{background-color:#0f1317;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:28px 28px}
+html[data-theme="grid"] button.sec,html[data-theme="aurora"] button.sec{border-radius:999px}
 html[data-theme="grid"] button.pri{border-radius:999px;box-shadow:0 0 0 1px rgba(47,211,181,.5),0 0 18px rgba(47,211,181,.25)}
 html[data-theme="grid"] .seg button.on{color:#06231e}
 html[data-theme="grid"] #cxw>*{box-shadow:inset 0 0 0 1px #36414c}html[data-theme="grid"] details.ty{box-shadow:none;background:#11161b;border-color:#36414c}html[data-theme="grid"] .ty summary{color:#b4bec7}
@@ -187,7 +188,7 @@ input:disabled,textarea:disabled{-webkit-text-fill-color:currentColor;opacity:1}
 <script>window.goatcounter={path:function(){var w=window.Telegram&&Telegram.WebApp;return w&&w.initData?'/tg':'/web'}}</script>
 <script data-goatcounter="https://deutsch-grammatik.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>
-var APP_VERSION='v0.76';
+var APP_VERSION='v0.77';
 var TYPE={uk:{choice:"Вибір відповіді",fill:"Вставити слово",fix:"Виправити помилку",translate:"Переклад UA → DE",build:"Скласти речення",combine:"Об’єднати / перетворити",reflexive:"Займенник і прийменник"},en:{choice:"Multiple choice",fill:"Fill in the gap",fix:"Correct the mistake",translate:"Translation into German",build:"Build a sentence",combine:"Combine / transform",reflexive:"Pronoun and preposition"},ru:{choice:"Выбор ответа",fill:"Вставить слово",fix:"Исправить ошибку",translate:"Перевод RU → DE",build:"Составить предложение",combine:"Объединить / преобразовать",reflexive:"Местоимение и предлог"}};
 var FREE={fix:1,translate:1,build:1,combine:1};
 var TSH={uk:{choice:'вибір',fill:'вставити',fix:'виправити',translate:'переклад',build:'скласти',combine:'об’єднати',reflexive:'займенник+прийменник'},ru:{choice:'выбор',fill:'вставить',fix:'исправить',translate:'перевод',build:'составить',combine:'объединить',reflexive:'местоимение+предлог'},en:{choice:'choose',fill:'fill in',fix:'correct',translate:'translate',build:'build',combine:'combine',reflexive:'pronoun+preposition'}};
@@ -268,7 +269,7 @@ uk:{
  infoErr2:'«Статистика» (іконка на головній) показує середній відсоток балів по кожному блоку за всю історію проходжень — поруч зі шкалою з 4 поділок, блок нижче 70% підсвічується червоним. Унизу налаштувань — «Скинути всю статистику» (з підтвердженням): обнуляє відсотки по блоках, історію тестів і лічильники показів поточного рівня, налаштування, незакінчений тест і «Слова» не чіпає. Та сама шкала — і в налаштуваннях біля кожного блоку: шкала з 4 поділок (червона — менше 50%, жовта — 50–69%, зелена — від 70%), сірі порожні поділки — даних ще немає, бліді — пройдено менше 10 завдань.',
  infoOtherH:'Інше',
  infoOther1:'Кнопки ä ö ü ß під полем введення включаються в налаштуваннях. Налаштування і прогрес зберігаються автоматично в хмарі Telegram (Cloud Storage), на цьому ж акаунті вони доступні з будь-якого пристрою. У браузері (поза Telegram) прогрес зберігається лише в цьому браузері на цьому пристрої.',
- infoOther2:'Мова інтерфейсу визначається мовою Telegram (у браузері — мовою браузера); змінити її вручну можна в налаштуваннях (Українська / Русский / English; в английском ещё не переведённые задания показаны на русском). Анонімно рахується лише кількість відкриттів застосунку (GoatCounter, без cookies).',
+ infoOther2:'Мова інтерфейсу визначається мовою Telegram (у браузері — мовою браузера); змінити її вручну можна в налаштуваннях (Українська / Русский / English; в англійській завдання рівня B1–B2 поки показані російською). Анонімно рахується лише кількість відкриттів застосунку (GoatCounter, без cookies).',
  infoOther3:'Дизайн у налаштуваннях — «Темна», «Світла», «Glass», «Aurora» або «Grid»: змінюється лише оформлення (кольори, скруглення, тіні, розмитий фон), логіка і екрани ті самі. За замовчуванням — «Aurora». «Темна» підлаштовується під тему телефону (світла чи темна), «Світла», «Glass», «Aurora» і «Grid» завжди зберігають свою палітру, незалежно від теми телефону.',
  infoUpdated:'Опис оновлено: 23.12.2026.',
  bankUpdated:function(d){return 'Банк оновлено: '+d},
@@ -387,7 +388,7 @@ ru:{
  infoErr2:'«Статистика» (иконка на главной) показывает средний процент баллов по каждому блоку за всю историю прохождений — рядом со шкалой из 4 делений, блок ниже 70% подсвечивается красным. Внизу настроек — «Сбросить всю статистику» (с подтверждением): обнуляет проценты по блокам, историю тестов и счётчики показов текущего уровня, настройки, незаконченный тест и «Слова» не трогает. Та же шкала — и в настройках у каждого блока: шкала из 4 делений (красная — меньше 50%, жёлтая — 50–69%, зелёная — от 70%), серые пустые деления — данных ещё нет, бледные — пройдено меньше 10 заданий.',
  infoOtherH:'Прочее',
  infoOther1:'Кнопки ä ö ü ß под полем ввода включаются в настройках. Настройки и прогресс сохраняются автоматически в облаке Telegram (Cloud Storage), на этом же аккаунте они доступны с любого устройства. В браузере (вне Telegram) прогресс сохраняется только в этом браузере на этом устройстве.',
- infoOther2:'Язык интерфейса определяется языком Telegram (в браузере — языком браузера); изменить его вручную можно в настройках (Українська / Русский / English; в английском ещё не переведённые задания показаны на русском). Анонимно считается только число открытий приложения (GoatCounter, без cookies).',
+ infoOther2:'Язык интерфейса определяется языком Telegram (в браузере — языком браузера); изменить его вручную можно в настройках (Українська / Русский / English; в английском задания уровня B1–B2 пока показаны на русском). Анонимно считается только число открытий приложения (GoatCounter, без cookies).',
  infoOther3:'Дизайн в настройках — «Тёмный», «Светлый», «Glass», «Aurora» или «Grid»: меняется только оформление (цвета, скругления, тени, размытый фон), логика и экраны те же. По умолчанию — «Aurora». «Тёмный» подстраивается под тему телефона (светлая или тёмная), «Светлый», «Glass», «Aurora» и «Grid» всегда сохраняют свою палитру, независимо от темы телефона.',
  infoUpdated:'Описание обновлено: 23.12.2026.',
  bankUpdated:function(d){return 'Банк обновлён: '+d},
@@ -467,7 +468,7 @@ en:{
  designHint:'Only changes the look; the screens stay the same.',
  language:'Language',
  lang_uk:'Українська',lang_ru:'Русский',lang_en:'English',
- languageHint:'Exercise texts that are not translated into English yet are shown in Russian.',
+ languageHint:'Level B1–B2 exercises are not translated into English yet: their texts are shown in Russian. Level A1–A2 and “Words” are fully in English.',
  showResultAtEnd:'Show results at the end',
  umlautRow:'ä ö ü ß buttons below the input field',
  all:'All',none:'None',
@@ -506,7 +507,7 @@ en:{
  infoErr2:'“Statistics” (icon on the home screen) shows your average percentage for each block over all time, next to a 4-segment bar; a block below 70% is highlighted in red. At the bottom of the settings there is “Reset all statistics” (with confirmation): it clears block percentages, test history and view counts for the current level, but not the settings, the unfinished test or “Words”. The same bar appears in the settings next to each block (red — below 50%, yellow — 50–69%, green — from 70%); empty grey segments mean no data yet, pale ones fewer than 10 exercises done.',
  infoOtherH:'Other',
  infoOther1:'You can turn on the ä ö ü ß buttons below the input field in the settings. Settings and progress are saved automatically in the Telegram cloud (Cloud Storage) and are available on any device with the same account. In a browser (outside Telegram) progress is stored only in that browser on that device.',
- infoOther2:'The interface language is Ukrainian or Russian, depending on your Telegram (or browser) language; you can change it in the settings (Українська / Русский / English). In English, exercise texts that are not translated yet are shown in Russian. Only the number of times the app is opened is counted, anonymously (GoatCounter, no cookies).',
+ infoOther2:'The interface language is Ukrainian or Russian, depending on your Telegram (or browser) language; you can change it in the settings (Українська / Русский / English). In English, level B1–B2 exercises are still shown in Russian. Only the number of times the app is opened is counted, anonymously (GoatCounter, no cookies).',
  infoOther3:'The design in the settings — “Dark”, “Light”, “Glass”, “Aurora” or “Grid” — only changes the look (colours, corners, shadows, blurred background); the logic and screens are the same. The default is “Aurora”. “Dark” follows your phone’s theme (light or dark); the others always keep their own palette.',
  infoUpdated:'Description updated: 23.12.2026.',
  bankUpdated:function(d){return 'Bank updated: '+d},
