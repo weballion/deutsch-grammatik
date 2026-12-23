@@ -9,9 +9,8 @@ path=sys.argv[1] if len(sys.argv)>1 else "data/tasks.json"
 d=json.load(open(path,encoding="utf-8"));B=d["blocks"];errs=[];seen={};ids=set()
 for k,b in B.items():
     if not all((b.get("about") or {}).get(l) for l in ("ru","uk")): errs.append(f"блок {k}: нет about {{ru, uk}}")
-if "a1a2" in path:
-    for i,x in [*B.items(),*((t["id"],t) for t in d["tasks"])]:
-        errs+=[f"{i}: нет en в {f}" for f,v in x.items() if isinstance(v,dict) and "ru" in v and not v.get("en")]
+for i,k,x in [*((k,k,b) for k,b in B.items()),*((t["id"],t["block"],t) for t in d["tasks"])]:
+    errs+=[f"{i}: нет en в {f}" for f,v in x.items() if isinstance(v,dict) and "ru" in v and not v.get("en")]
 for t in d["tasks"]:
     if t.get("type")!="translate" and not all((t.get("tr") or {}).get(l) for l in ("ru","uk")): errs.append(f"{t.get('id')}: нет tr {{ru, uk}}")
 for t in d["tasks"]:
