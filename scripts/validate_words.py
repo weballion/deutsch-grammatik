@@ -15,12 +15,12 @@ def check(words):
         if i in ids:
             errs.append(f"{i}: повтор id")
         ids.add(i)
-        for f in ("de", "pos", "ru", "uk", "lesson"):
+        for f in ("de", "pos", "ru", "uk", "en", "lesson"):
             if not w.get(f):
                 errs.append(f"{i}: пустое поле {f}")
         ex = w.get("ex") or {}
-        if not all(ex.get(f) for f in ("de", "ru", "uk")):
-            errs.append(f"{i}: нет примера ex {{de, ru, uk}}")
+        if not all(ex.get(f) for f in ("de", "ru", "uk", "en")):
+            errs.append(f"{i}: нет примера ex {{de, ru, uk, en}}")
         if w.get("pos") not in POS:
             errs.append(f"{i}: неизвестная часть речи {w.get('pos')}")
         if w.get("pos") == "noun" and not w.get("de", "").startswith(ARTICLES):

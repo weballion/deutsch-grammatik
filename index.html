@@ -187,10 +187,10 @@ input:disabled,textarea:disabled{-webkit-text-fill-color:currentColor;opacity:1}
 <script>window.goatcounter={path:function(){var w=window.Telegram&&Telegram.WebApp;return w&&w.initData?'/tg':'/web'}}</script>
 <script data-goatcounter="https://deutsch-grammatik.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>
-var APP_VERSION='v0.75';
-var TYPE={uk:{choice:"Вибір відповіді",fill:"Вставити слово",fix:"Виправити помилку",translate:"Переклад UA → DE",build:"Скласти речення",combine:"Об’єднати / перетворити",reflexive:"Займенник і прийменник"},ru:{choice:"Выбор ответа",fill:"Вставить слово",fix:"Исправить ошибку",translate:"Перевод RU → DE",build:"Составить предложение",combine:"Объединить / преобразовать",reflexive:"Местоимение и предлог"}};
+var APP_VERSION='v0.76';
+var TYPE={uk:{choice:"Вибір відповіді",fill:"Вставити слово",fix:"Виправити помилку",translate:"Переклад UA → DE",build:"Скласти речення",combine:"Об’єднати / перетворити",reflexive:"Займенник і прийменник"},en:{choice:"Multiple choice",fill:"Fill in the gap",fix:"Correct the mistake",translate:"Translation into German",build:"Build a sentence",combine:"Combine / transform",reflexive:"Pronoun and preposition"},ru:{choice:"Выбор ответа",fill:"Вставить слово",fix:"Исправить ошибку",translate:"Перевод RU → DE",build:"Составить предложение",combine:"Объединить / преобразовать",reflexive:"Местоимение и предлог"}};
 var FREE={fix:1,translate:1,build:1,combine:1};
-var TSH={uk:{choice:'вибір',fill:'вставити',fix:'виправити',translate:'переклад',build:'скласти',combine:'об’єднати',reflexive:'займенник+прийменник'},ru:{choice:'выбор',fill:'вставить',fix:'исправить',translate:'перевод',build:'составить',combine:'объединить',reflexive:'местоимение+предлог'}};
+var TSH={uk:{choice:'вибір',fill:'вставити',fix:'виправити',translate:'переклад',build:'скласти',combine:'об’єднати',reflexive:'займенник+прийменник'},ru:{choice:'выбор',fill:'вставить',fix:'исправить',translate:'перевод',build:'составить',combine:'объединить',reflexive:'местоимение+предлог'},en:{choice:'choose',fill:'fill in',fix:'correct',translate:'translate',build:'build',combine:'combine',reflexive:'pronoun+preposition'}};
 var I18N={
 uk:{
  loadError:'Не вдалося завантажити завдання. Перевірте з’єднання та оновіть сторінку.',
@@ -228,7 +228,7 @@ uk:{
  theme_classic:'Темна',theme_lavender:'Світла',theme_liquid:'Glass',theme_aurora:'Aurora',theme_grid:'Grid',
  designHint:'Змінює лише оформлення, екрани залишаються ті самі.',
  language:'Мова',
- lang_uk:'Українська',lang_ru:'Русский',
+ lang_uk:'Українська',lang_ru:'Русский',lang_en:'English',
  languageHint:'Визначається мовою Telegram; можна вибрати вручну.',
  showResultAtEnd:'Показати результат наприкінці',
  umlautRow:'Кнопки ä ö ü ß під полем введення',
@@ -268,7 +268,7 @@ uk:{
  infoErr2:'«Статистика» (іконка на головній) показує середній відсоток балів по кожному блоку за всю історію проходжень — поруч зі шкалою з 4 поділок, блок нижче 70% підсвічується червоним. Унизу налаштувань — «Скинути всю статистику» (з підтвердженням): обнуляє відсотки по блоках, історію тестів і лічильники показів поточного рівня, налаштування, незакінчений тест і «Слова» не чіпає. Та сама шкала — і в налаштуваннях біля кожного блоку: шкала з 4 поділок (червона — менше 50%, жовта — 50–69%, зелена — від 70%), сірі порожні поділки — даних ще немає, бліді — пройдено менше 10 завдань.',
  infoOtherH:'Інше',
  infoOther1:'Кнопки ä ö ü ß під полем введення включаються в налаштуваннях. Налаштування і прогрес зберігаються автоматично в хмарі Telegram (Cloud Storage), на цьому ж акаунті вони доступні з будь-якого пристрою. У браузері (поза Telegram) прогрес зберігається лише в цьому браузері на цьому пристрої.',
- infoOther2:'Мова інтерфейсу визначається мовою Telegram (у браузері — мовою браузера); змінити її вручну можна в налаштуваннях (Українська/Русский). Анонімно рахується лише кількість відкриттів застосунку (GoatCounter, без cookies).',
+ infoOther2:'Мова інтерфейсу визначається мовою Telegram (у браузері — мовою браузера); змінити її вручну можна в налаштуваннях (Українська / Русский / English; в английском ещё не переведённые задания показаны на русском). Анонімно рахується лише кількість відкриттів застосунку (GoatCounter, без cookies).',
  infoOther3:'Дизайн у налаштуваннях — «Темна», «Світла», «Glass», «Aurora» або «Grid»: змінюється лише оформлення (кольори, скруглення, тіні, розмитий фон), логіка і екрани ті самі. За замовчуванням — «Aurora». «Темна» підлаштовується під тему телефону (світла чи темна), «Світла», «Glass», «Aurora» і «Grid» завжди зберігають свою палітру, незалежно від теми телефону.',
  infoUpdated:'Опис оновлено: 23.12.2026.',
  bankUpdated:function(d){return 'Банк оновлено: '+d},
@@ -308,7 +308,8 @@ uk:{
  again:'Пройти ще раз',
  toHome:'На головну',
  blockTasksLeft:function(k){return 'Блок '+k+': у банку менше завдань, ніж потрібно.'},
- noTasksForBlocks:'Для вибраних блоків немає завдань. Виберіть блоки в налаштуваннях.'
+ noTasksForBlocks:'Для вибраних блоків немає завдань. Виберіть блоки в налаштуваннях.',
+ back:'Назад',done:'Готово',design:'Дизайн',start:'Старт',result:'Результат',block:'Блок',of:' з '
 },
 ru:{
  loadError:'Не удалось загрузить задания. Проверьте подключение и обновите страницу.',
@@ -346,7 +347,7 @@ ru:{
  theme_classic:'Тёмный',theme_lavender:'Светлый',theme_liquid:'Glass',theme_aurora:'Aurora',theme_grid:'Grid',
  designHint:'Меняет только оформление, экраны остаются те же.',
  language:'Язык',
- lang_uk:'Українська',lang_ru:'Русский',
+ lang_uk:'Українська',lang_ru:'Русский',lang_en:'English',
  languageHint:'Определяется языком Telegram; можно выбрать вручную.',
  showResultAtEnd:'Показать результат в конце',
  umlautRow:'Кнопки ä ö ü ß под полем ввода',
@@ -386,7 +387,7 @@ ru:{
  infoErr2:'«Статистика» (иконка на главной) показывает средний процент баллов по каждому блоку за всю историю прохождений — рядом со шкалой из 4 делений, блок ниже 70% подсвечивается красным. Внизу настроек — «Сбросить всю статистику» (с подтверждением): обнуляет проценты по блокам, историю тестов и счётчики показов текущего уровня, настройки, незаконченный тест и «Слова» не трогает. Та же шкала — и в настройках у каждого блока: шкала из 4 делений (красная — меньше 50%, жёлтая — 50–69%, зелёная — от 70%), серые пустые деления — данных ещё нет, бледные — пройдено меньше 10 заданий.',
  infoOtherH:'Прочее',
  infoOther1:'Кнопки ä ö ü ß под полем ввода включаются в настройках. Настройки и прогресс сохраняются автоматически в облаке Telegram (Cloud Storage), на этом же аккаунте они доступны с любого устройства. В браузере (вне Telegram) прогресс сохраняется только в этом браузере на этом устройстве.',
- infoOther2:'Язык интерфейса определяется языком Telegram (в браузере — языком браузера); изменить его вручную можно в настройках (Українська/Русский). Анонимно считается только число открытий приложения (GoatCounter, без cookies).',
+ infoOther2:'Язык интерфейса определяется языком Telegram (в браузере — языком браузера); изменить его вручную можно в настройках (Українська / Русский / English; в английском ещё не переведённые задания показаны на русском). Анонимно считается только число открытий приложения (GoatCounter, без cookies).',
  infoOther3:'Дизайн в настройках — «Тёмный», «Светлый», «Glass», «Aurora» или «Grid»: меняется только оформление (цвета, скругления, тени, размытый фон), логика и экраны те же. По умолчанию — «Aurora». «Тёмный» подстраивается под тему телефона (светлая или тёмная), «Светлый», «Glass», «Aurora» и «Grid» всегда сохраняют свою палитру, независимо от темы телефона.',
  infoUpdated:'Описание обновлено: 23.12.2026.',
  bankUpdated:function(d){return 'Банк обновлён: '+d},
@@ -426,12 +427,132 @@ ru:{
  again:'Пройти ещё раз',
  toHome:'На главную',
  blockTasksLeft:function(k){return 'Блок '+k+': в банке меньше заданий, чем нужно.'},
- noTasksForBlocks:'Для выбранных блоков нет заданий. Выберите блоки в настройках.'
+ noTasksForBlocks:'Для выбранных блоков нет заданий. Выберите блоки в настройках.',
+ back:'Назад',done:'Готово',design:'Дизайн',start:'Старт',result:'Результат',block:'Блок',of:' из '
+},
+en:{
+ loadError:'Could not load the exercises. Check your connection and refresh the page.',
+ levelToast:function(l){return 'Level: '+l},
+ appName:'Übungen',
+ infoAria:'How it works',
+ settingsAria:'Settings',
+ resume:function(i,n){return 'Continue test (question '+ofN(i,n)+')'},
+ statsTitle:'Statistics',
+ statsAria:'Statistics',
+ noStatsYet:'No data yet: statistics will appear after your first tests.',
+ wordsBtn:'Words',wordsTitle:'Words',wAll:'All',wNew:'New',wErr:'Errors',
+ wModeH:'Answer',modeOpt:'Choose',modeType:'Type',wDirH:'Direction',dirTo:'EN → DE',dirFrom:'DE → EN',dirMix:'Mix',wStart:'Start',
+ wNoBank:'There are no words for this level yet.',wListEmpty:'Nothing here yet.',wPause:'Pause',wFinish:'Finish',
+ wResume:'Continue',wDone:function(x,y){return x+' of '+y+' done'},
+ wRestartAsk:'Your unfinished test will be discarded. Start again?',
+ wTestBtn:'Take the test',wStreak:function(c){return 'correct in a row: '+c+' of 4'},wStreakDone:'correct in a row: 4 of 4 — the word has left “Errors”',wHid:'Hidden',wHide:'Don’t show in tests',wUnhide:'Show again',wHidHint:'These words do not appear in tests. Copy the list and send it so they can be replaced or corrected.',wCopy:'Copy list',wCopied:'Copied',friendsBtn:'Test for friends',friendsOne:'To create a test for friends, select a single block in the settings',shareOwnH:'Test for friends',shareLinkH:'Shared test',shareN:'Exercises: ',shareHint:'Send the link to your friends — everyone gets the same test. Start at the same time, each on your own phone.',shareBtn:'Share',shareStart:'Start',shareText:'Take this German test',shareReplace:'Your unfinished test will be replaced.',shareBad:'The test link is broken or out of date.',byLink:'shared',wHidden:'Word hidden',noVoice:'There is no German voice on this device — install one in the text-to-speech settings',
+ wAskTo:'What is this in German?',wAskFrom:'What does this mean?',
+ wSessionH:'Result',wCorrectPct:function(p){return 'correct: '+p+'%'},
+ wWrongH:function(n){return 'Mistakes ('+n+') — these words are now in “Errors”:'},
+ wMore:'Once more',wBack:'Back to words',
+ infoWordsH:'Words',
+ infoWords1:'The “Words” button on the home screen is for vocabulary: you see a word in English and choose the German one out of 4 options, or the other way round, or “Mix” — a random direction for each card. The wrong options are words of the same part of speech from the bank. After answering you see the full form of the word (article, plural, preposition and case) and an example sentence with a translation. “Start” shuffles the whole bank and shows every word once; “Pause” saves the test, and “Continue” appears on the “Words” screen. A new “Start” discards the unfinished test (after confirmation).',
+ infoWords2:'You can tap the numbers at the top: “All” is the whole bank, “New” is the latest batch of words, “Errors” are words you got wrong (every list has “Copy list”, which copies the words with translations). A word leaves “Errors” after 4 correct answers in a row in any test; after you answer such a word, you see how many of the 4 you have. “New” and “Errors” offer a short test — it is not saved and does not affect the main one. Each level has its own words and progress. “Answer: Type” means you write the word instead of choosing: German nouns with the article (die Agentur), a translation as any of the meanings on the card. If it is not an exact match, you compare it with the reference yourself and choose “Correct” or “Wrong”. Below the card there is “Don’t show in tests”: the word moves to “Hidden” and no longer appears in tests or among the options; you can bring it back there, or copy the whole list to have the words replaced. The speaker button reads the German word and the example in your phone’s own voice: immediately on a German card, after the answer on a translation card. If there is no sound, install a German voice: on iPhone “Accessibility → Spoken Content → Voices → German”, on Android the language pack in “Speech Services by Google”.',
+ allBlocks:function(n){return 'All blocks ('+n+')'},
+ someBlocks:function(n,list){return 'Blocks: '+n+' ('+list+')'},
+ perBlockTasks:function(n){return ' per block · '+n+' exercises'},
+ historyTitle:'Test history (last 30)',
+ showMore:function(n){return 'Show '+n+' more'},
+ showLess:'Collapse list',
+ settingsTitle:'Settings',
+ level:'Level',
+ levelHint:'Changes the exercise bank and the available blocks. Progress and settings are separate for each level.',
+ taskCount:'Number of exercises (per block)',
+ theme_classic:'Dark',theme_lavender:'Light',theme_liquid:'Glass',theme_aurora:'Aurora',theme_grid:'Grid',
+ designHint:'Only changes the look; the screens stay the same.',
+ language:'Language',
+ lang_uk:'Українська',lang_ru:'Русский',lang_en:'English',
+ languageHint:'Exercise texts that are not translated into English yet are shown in Russian.',
+ showResultAtEnd:'Show results at the end',
+ umlautRow:'ä ö ü ß buttons below the input field',
+ all:'All',none:'None',
+ onlyChoiceFixed:function(n){return 'Multiple choice only, fixed list ('+n+')'},
+ onlyType:function(tn,n){return 'Only '+tn+' (in the bank: '+n+')'},
+ inBank:'in the bank',
+ resetDefault:'Reset to default',
+ resetStats:'Reset all statistics',
+ resetStatsQ:function(l){return 'Reset all statistics for level '+l+'? Block percentages, test history and exercise view counts will be deleted. This cannot be undone.'},
+ resetYes:'Reset',
+ resetNo:'Cancel',
+ statsReset:'Statistics reset',
+ settingsSaved:'Settings saved',
+ blocksSelected:function(n,total){return 'Grammar blocks: '+ofN(n,total)+' selected'},
+ inTestTotal:function(n){return 'Total in the test: '+n+' exercises.'},
+ questionN:function(i,n){return 'Question '+ofN(i,n)},
+ mTop:'Only the most common verbs (59 pairs)',
+ infoTestM:'In block M “Verben mit Präpositionen” you can keep only the most common verbs: open the exercise types below the block and turn on the switch (59 verb + preposition pairs such as warten auf, sich freuen über, helfen bei).',
+ infoTest4:'“Test for friends” (on the home screen, when exactly one block is selected in the settings) creates a test and a link: everyone who opens it gets the same exercises in the same order. Send the link and start at the same time, each on your own phone. The test counts towards statistics and history like any other (marked “shared”); you cannot see other people’s results. In a browser “Share” gives a link to the website, which opens the same test there.',infoTestH:'Test',
+ infoTest1:'“Start” runs a test on the blocks selected in the settings. Exercises from all blocks are shuffled. “Number of exercises” sets how many you get per block: 5, 10, 15 or 30.',
+ infoTest2:'Within a block, exercises are split by type in the proportions from the settings (open the exercise types below the block). Exercises you have seen least often come first, so repeats only start once you have done every exercise of that type.',
+ infoTest3:'An unfinished test is saved after every answer, even if you close the app: continue it from the home screen. “Cancel test” discards it without saving the result. The “Check” button stays at the bottom of the screen, so you can see it even in long exercises.',
+ infoSourceH:'Where the exercises come from',
+ infoSource:function(n,levelBit){return 'All exercises come from a ready-made bank: '+n+' exercises'+levelBit+'.'},
+ infoSourceA2B2:function(m){return ', about 100 per block; block M ('+m+') is a textbook list of verbs with prepositions plus exercises on reflexive verbs'},
+ infoSourceA1A2:' for level A1–A2 (7 simplified blocks)',
+ infoLevelH:'Level',
+ infoLevel:'In the settings you can choose level B1–B2 (all 18 blocks) or A1–A2 (7 simplified blocks with easier exercises, without difficult topics such as Passiv, Konjunktiv II or Relativsätze). These are two separate banks: progress, mistakes and selected blocks are stored separately for each level.',
+ infoGradeH:'Checking and points',
+ infoGrade1:'Correct is 1 point, almost correct 0.5, wrong 0. Capital letters and punctuation are ignored, except in block K “Rechtschreibung”.',
+ infoGrade2:'Multiple choice, gap-filling and sentence building are checked at once. If a sentence has several gaps, you fill in each one directly in the text: all correct is 1 point, some 0.5, none 0; after checking, correct fields are green and wrong ones red with the right answer next to them. Translation, correction and transformation: an exact match is accepted at once; otherwise you compare your answer with the reference yourself and choose “Correct”, “Almost” or “Wrong”.',
+ infoGrade3:'“Show results at the end” hides the grade after each answer; the result and the review of mistakes are always shown at the end of the test.',
+ infoGradeM:'Every exercise with a German sentence (except translation) has a translation button next to the text: it shows the translation before you answer, and after the answer it appears in the explanation. In block M some verbs also have a note on other prepositions. After you answer an exercise with a gap, you see the whole sentence with the correct answer. Tap the block name above the exercise to open its grammar sheet: rules, examples and tables. In blocks D, E, G and Q the answer comes with a breakdown of each “article + adjective + noun” group: Nomen, Numerus, Genus, Kasus, Artikel and the ending; E also shows the owner (Besitzer), D and Q the reason for the case (Grund: preposition, verb, Wo?/Wohin?), and for a pronoun, what it replaces. The “Next” button stays at the bottom of the screen there.',
+ infoErrH:'Progress',
+ infoErr1:'The home screen shows your last 30 tests (date, blocks, points): the latest 3 first, the rest with “Show more” below the list (which then becomes “Collapse list”).',
+ infoErr2:'“Statistics” (icon on the home screen) shows your average percentage for each block over all time, next to a 4-segment bar; a block below 70% is highlighted in red. At the bottom of the settings there is “Reset all statistics” (with confirmation): it clears block percentages, test history and view counts for the current level, but not the settings, the unfinished test or “Words”. The same bar appears in the settings next to each block (red — below 50%, yellow — 50–69%, green — from 70%); empty grey segments mean no data yet, pale ones fewer than 10 exercises done.',
+ infoOtherH:'Other',
+ infoOther1:'You can turn on the ä ö ü ß buttons below the input field in the settings. Settings and progress are saved automatically in the Telegram cloud (Cloud Storage) and are available on any device with the same account. In a browser (outside Telegram) progress is stored only in that browser on that device.',
+ infoOther2:'The interface language is Ukrainian or Russian, depending on your Telegram (or browser) language; you can change it in the settings (Українська / Русский / English). In English, exercise texts that are not translated yet are shown in Russian. Only the number of times the app is opened is counted, anonymously (GoatCounter, no cookies).',
+ infoOther3:'The design in the settings — “Dark”, “Light”, “Glass”, “Aurora” or “Grid” — only changes the look (colours, corners, shadows, blurred background); the logic and screens are the same. The default is “Aurora”. “Dark” follows your phone’s theme (light or dark); the others always keep their own palette.',
+ infoUpdated:'Description updated: 23.12.2026.',
+ bankUpdated:function(d){return 'Bank updated: '+d},
+ understood:'Got it',
+ partOfSpeech:'Part of speech: ',
+ answerPh:'Your answer',
+ check:'Check',
+ buildHint:'Tap the words in order to build the sentence. Tap a word in the line to remove it.',
+ reset:'Reset',
+ pasteAria:'Paste the text into the answer field',
+ pasteTitle:'Paste into the answer field',
+ translateAria:'Show translation',
+ translateTitle:'Show the sentence translation',
+ yourSentence:'Your sentence',
+ useAllWords:'Use all the words.',
+ cancelTest:'Cancel test',
+ cancelConfirm:'Cancel the test? The result will not be saved.',
+ yes:'Yes',no:'No',close:'Close',
+ points:'Points: ',
+ correct:'Correct.',almostHalf:'Almost: half a point.',incorrect:'Wrong.',
+ reference:' Reference: ',
+ next:'Next',
+ compareRef:'Compare with the reference.',
+ yourAnswer:'Your answer: ',
+ refAnswer:'Reference: ',
+ orSep:'<br>or: ',
+ gramDer:'A der-Wort (dieser, jeder, welcher, alle) declines like der/die/das and shows gender and case itself → the adjective only takes -e or -en.',
+ gramEin:'An ein-Wort (mein, dein, sein, unser, kein…) declines like ein: where it has no ending (Nom masculine, Nom/Akk neuter), the adjective takes the gender ending (-er/-es); in the plural it takes -en.',
+ gramPoss:'The stem depends on the owner (ich → mein, du → dein, er/es → sein, sie → ihr, wir → unser, ihr → euer, sie plural → ihr, Sie → Ihr), the ending on the noun after it (gender, number, case), as with ein/kein: mein Bruder, meine Schwester, meinen Bruder (Akk), meinem Bruder (Dat). euer + ending → eure, euren.',
+ gramMenge:'A Mengenwort (viele, einige, mehrere, wenige, numbers) is not an article: the adjective shows the case itself, with the same endings as without an article.',
+ saCorrect:'Correct',saAlmost:'Almost',saWrong:'Wrong',
+ counted:'Counted.',halfPoint:'Half a point.',notCounted:'Not counted.',
+ byBlocks:'By block',
+ errReview:function(n){return 'Review of mistakes ('+n+')'},
+ ptsFull:' points',ptsHalf:' points',
+ noErrors:'No mistakes.',
+ again:'Take it again',
+ toHome:'Home',
+ blockTasksLeft:function(k){return 'Block '+k+': the bank has fewer exercises than needed.'},
+ noTasksForBlocks:'There are no exercises for the selected blocks. Choose blocks in the settings.',
+ back:'Back',done:'Done',design:'Design',start:'Start',result:'Result',block:'Block',of:' of '
 }
 };
 function L(k){var v=I18N[LANG][k];return typeof v=='function'?v.apply(null,Array.prototype.slice.call(arguments,1)):v}
-function loc(v){return v&&typeof v=='object'?v[LANG]:v}
-function ofN(a,b){return a+(LANG=='ru'?' из ':' з ')+b}
+function loc(v){return v&&typeof v=='object'?v[LANG]||v.ru:v}
+function ofN(a,b){return a+L('of')+b}
 function histRow(e){var pct=e.n?Math.round(e.s/e.n*100):0;
  return '<div class="row"><span>'+e.blocks.map(function(k){return '<span class="bltag">'+k+'</span>'}).join('')+' <small class="mut">'+e.d+(e.l?' · '+L('byLink'):'')+'</small></span><span'+(pct<70?' style="color:var(--bad);font-weight:600"':'')+'>'+ofN(fmt(e.s),e.n)+' · '+pct+'%</span></div>'}
 var app=document.getElementById('app');
@@ -571,7 +692,7 @@ function home(){setView('home');tgBack(null);
  var icStat='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>';
  var h='<div class="hd"><div style="display:flex;align-items:center;gap:10px;min-width:0">'+robotHtml('greet','rbot-md')+'<div class="ttl"><small>Deutsch</small><h1 style="margin-bottom:0">'+L('appName')+'</h1></div></div><div class="ic"><button id="stat" aria-label="'+L('statsAria')+'">'+icStat+'</button><button id="inf" aria-label="'+L('infoAria')+'">'+icInf+'</button><button id="set" aria-label="'+L('settingsAria')+'">'+icSet+'</button></div></div><div style="height:18px"></div>';
  if(saved)h+='<button class="sec" id="resume" style="margin:0 0 4px">'+L('resume',saved.i+1,saved.ids.length)+'</button>';
- h+='<button class="pri big2" id="go">Старт</button><button class="lnk sum" id="sum">'+esc(sumLine())+'</button>';
+ h+='<button class="pri big2" id="go">'+L('start')+'</button><button class="lnk sum" id="sum">'+esc(sumLine())+'</button>';
  h+='<button class="sec" id="wbtn" style="margin-top:0">'+L('wordsBtn')+'</button>';
  h+='<button class="sec" id="fbtn" style="margin-top:10px"'+(S.blocks.length==1?'':' disabled')+'>'+L('friendsBtn')+'</button>'+(S.blocks.length==1?'':'<p class="mut" style="margin:6px 0 0;text-align:center;font-size:12px">'+L('friendsOne')+'</p>');
  h+='<p class="mut" id="wmsg" style="margin:6px 0 0"></p>';
@@ -588,7 +709,7 @@ function home(){setView('home');tgBack(null);
  document.getElementById('fbtn').onclick=function(){if(S.blocks.length!=1)return;haptic();var b=build();if(b)shareScr(b.q.map(function(t){return t.id}),true)};
 }
 function stats(){setView('stats');tgBack(home);
- var h='<button class="lnk" id="bk">← Назад</button><h1 style="margin-top:6px">'+L('statsTitle')+'</h1><div class="frame">';
+ var h='<button class="lnk" id="bk">← '+L('back')+'</button><h1 style="margin-top:6px">'+L('statsTitle')+'</h1><div class="frame">';
  var ks=Object.keys(DATA.blocks).filter(function(k){return pstat(k)!==null});
  if(ks.length)ks.forEach(function(k){h+='<div class="row"><span><span class="bltag">'+k+'</span> '+esc(loc(DATA.blocks[k].name))+'</span>'+meter(k)+'</div>'});
  else h+='<p class="mut" style="margin:0">'+L('noStatsYet')+'</p>';
@@ -596,9 +717,9 @@ function stats(){setView('stats');tgBack(home);
  render(h);document.getElementById('bk').onclick=home;
 }
 function settings(){setView('set');tgBack(home);
- var h='<button class="lnk" id="bk">← Назад</button><h1 style="margin-top:6px">'+L('settingsTitle')+'</h1>';
+ var h='<button class="lnk" id="bk">← '+L('back')+'</button><h1 style="margin-top:6px">'+L('settingsTitle')+'</h1>';
  h+='<div class="frame"><small>'+L('language')+'</small><div class="seg" id="segLang" style="margin-top:6px"><div class="segThumb"></div>';
- [['uk',L('lang_uk')],['ru',L('lang_ru')]].forEach(function(d){h+='<button data-lg="'+d[0]+'" class="'+(LANG==d[0]?'on':'')+'">'+d[1]+'</button>'});
+ [['uk',L('lang_uk')],['ru',L('lang_ru')],['en',L('lang_en')]].forEach(function(d){h+='<button data-lg="'+d[0]+'" class="'+(LANG==d[0]?'on':'')+'">'+d[1]+'</button>'});
  h+='</div><p class="mut" style="margin:6px 0 0">'+L('languageHint')+'</p></div>';
  h+='<div class="frame"><small>'+L('level')+'</small><div class="seg" id="segLevel" style="margin-top:6px"><div class="segThumb"></div>';
  Object.keys(LEVELS).forEach(function(lv){h+='<button data-lv="'+lv+'" class="'+(LEVEL==lv?'on':'')+'">'+LEVELS[lv].label+'</button>'});
@@ -606,7 +727,7 @@ function settings(){setView('set');tgBack(home);
  h+='<div class="frame"><small>'+L('taskCount')+'</small><div class="seg" id="seg" style="margin-top:6px"><div class="segThumb"></div>';
  [5,10,15,30].forEach(function(n){h+='<button data-n="'+n+'" class="'+(S.diff==n?'on':'')+'">'+n+'</button>'});
  h+='</div><p class="mut" style="margin:6px 0 0" id="cnt"></p></div>';
- h+='<div class="frame"><small>Дизайн</small><div class="seg" id="segTheme" style="margin-top:6px"><div class="segThumb"></div>';
+ h+='<div class="frame"><small>'+L('design')+'</small><div class="seg" id="segTheme" style="margin-top:6px"><div class="segThumb"></div>';
  [['theme_classic','classic'],['theme_lavender','lavender'],['theme_liquid','liquid'],['theme_aurora','aurora'],['theme_grid','grid']].forEach(function(d){h+='<button data-th="'+d[1]+'" class="'+(THEME==d[1]?'on':'')+'">'+L(d[0])+'</button>'});
  h+='</div><p class="mut" style="margin:6px 0 0">'+L('designHint')+'</p></div>';
  h+='<div class="frame"><label class="swrow"><input type="checkbox" id="defer" class="swin" '+(S.defer?'checked':'')+'><span class="sw"><span class="swth"></span></span><span>'+L('showResultAtEnd')+'</span></label>';
@@ -621,7 +742,7 @@ function settings(){setView('set');tgBack(home);
    if(k=='M')h+='<label class="swrow" style="margin-top:6px"><input type="checkbox" id="mtop" class="swin" '+(S.mTop?'checked':'')+'><span class="sw"><span class="swth"></span></span><span>'+L('mTop')+'</span></label>';
    h+='<div class="tr"><button class="lnk" data-rk="'+k+'">'+L('resetDefault')+'</button></div></details>'}
   h+='</div>'});
- h+='<button class="pri stick" id="bk2">Готово</button><div style="text-align:center;margin-top:18px"><button class="lnk" id="rst" style="color:var(--bad)">'+L('resetStats')+'</button></div>';
+ h+='<button class="pri stick" id="bk2">'+L('done')+'</button><div style="text-align:center;margin-top:18px"><button class="lnk" id="rst" style="color:var(--bad)">'+L('resetStats')+'</button></div>';
  render(h);upd();window.scrollTo(0,0);
  ['segLang','segLevel','seg','segTheme'].forEach(function(id){segMove(id,true)});
  function doneSet(){home();setTimeout(function(){haptic();toast(L('settingsSaved'))},300)}
@@ -654,7 +775,7 @@ function askResetStats(){haptic();var el=document.createElement('div');el.classN
 function info(){setView('info');tgBack(home);
  var n=DATA.tasks.length;
  var levelBit=LEVEL=='a2b2'?L('infoSourceA2B2',DATA.tasks.filter(function(x){return x.block=='M'}).length):L('infoSourceA1A2');
- var h='<button class="lnk" id="bk">← Назад</button><h1 style="margin-top:6px">'+L('infoAria')+'</h1>'+
+ var h='<button class="lnk" id="bk">← '+L('back')+'</button><h1 style="margin-top:6px">'+L('infoAria')+'</h1>'+
  '<div class="frame inf"><h3 style="margin-top:0">'+L('infoTestH')+'</h3><p>'+L('infoTest1')+'</p>'+
  '<p>'+L('infoTest2')+'</p>'+
  '<p>'+L('infoTest3')+'</p><p>'+L('infoTestM')+'</p><p>'+L('infoTest4')+'</p></div>'+
@@ -705,7 +826,7 @@ function shareTest(ids){var c=linkCode(ids),t=L('shareText')+': '+loc(DATA.block
  if(navigator.share)navigator.share({text:t,url:url}).catch(function(){});else wCopy(url)}
 function shareScr(ids,own){setView('share');tgBack(home);var qs=ids.map(function(i){return byId[i]}).filter(Boolean);
  if(!qs.length){home();document.getElementById('wmsg').textContent=L('shareBad');return}
- var k=qs[0].block,h='<button class="lnk" id="bk">← Назад</button><h1 style="margin-top:6px">'+L(own?'shareOwnH':'shareLinkH')+'</h1><div class="frame">';
+ var k=qs[0].block,h='<button class="lnk" id="bk">← '+L('back')+'</button><h1 style="margin-top:6px">'+L(own?'shareOwnH':'shareLinkH')+'</h1><div class="frame">';
  h+='<div class="h"><span class="bltag">'+k+'</span> '+esc(loc(DATA.blocks[k].name))+'</div><p class="mut" style="margin:6px 0 0">'+LEVELS[LEVEL].label+' · '+L('shareN')+qs.length+'</p>';
  h+='<p style="margin:12px 0 0">'+L('shareHint')+'</p>'+(saved?'<p class="mut" style="margin:8px 0 0">'+L('shareReplace')+'</p>':'')+'</div>';
  h+='<button class="pri big2" id="sgo">'+L('shareStart')+'</button><button class="sec" id="ssh">'+L('shareBtn')+'</button>';
@@ -739,7 +860,7 @@ function aboutHtml(s){var out=[],rows=[];
  s.split('\n').forEach(function(l){if(l.charAt(0)=='|')rows.push(l.replace(/^\||\|$/g,'').split('|'));else{flush();out.push(esc(l)+'\n')}});flush();
  return out.join('').replace(/\n<table>/g,'<table>').replace(/\n$/,'')}
 function showAbout(k,back){haptic();var b=DATA.blocks[k],el=document.createElement('div');el.className='pop';
- el.innerHTML='<div class="popc trin"><div class="poph"><b>Блок '+k+' · '+esc(loc(b.name))+'</b><button type="button" class="popx" id="popx" aria-label="'+L('close')+'">✕</button></div><div class="popb">'+aboutHtml(loc(b.about)||'')+'</div></div>';
+ el.innerHTML='<div class="popc trin"><div class="poph"><b>'+L('block')+' '+k+' · '+esc(loc(b.name))+'</b><button type="button" class="popx" id="popx" aria-label="'+L('close')+'">✕</button></div><div class="popb">'+aboutHtml(loc(b.about)||'')+'</div></div>';
  function close(){el.remove();tgBack(back)}
  el.onclick=function(e){if(e.target===el)close()};document.body.appendChild(el);document.getElementById('popx').onclick=close;tgBack(close)}
 function toggleTr(t){haptic();var el=document.getElementById('trq');if(!el)return;
@@ -752,7 +873,7 @@ function show(){setView('quiz');
  var t=run.q[run.i];
  var h='<div class="qtop">'+robotHtml('think','rbot-sm')+'<div id="cxw"><button class="lnk" id="cx">'+L('cancelTest')+'</button></div></div><div class="frame"><div class="top"><span>'+L('questionN',run.i+1,run.q.length)+'</span><span>'+(S.defer?'':L('points')+fmt(score()))+'</span></div><div class="bar"><i style="width:'+(run.i/run.q.length*100)+'%"></i></div>';
  var typeLbl=TYPE[LANG][t.type].charAt(0).toLowerCase()+TYPE[LANG][t.type].slice(1);
- h+='<div class="blk"><button type="button" class="blkb" id="blkb">Блок '+t.block+' · '+esc(loc(DATA.blocks[t.block].name))+'</button> · '+typeLbl+'</div>'+(run.warn&&run.i==0?'<div class="note" style="margin:0 0 10px">'+esc(run.warn)+'</div>':'')+'<div class="qp">'+esc(loc(t.prompt))+(t.type=='fix'||t.type=='build'?trBtn(t):'')+'</div>'+(t.type=='fix'||t.type=='build'?trBox(t):'')+(t.type=='choice'||t.type=='fill'||t.type=='reflexive'?'<div class="q">'+(gapN(t)>1?gapHtml(t):esc(loc(t.text)))+trBtn(t)+'</div>'+trBox(t):'');
+ h+='<div class="blk"><button type="button" class="blkb" id="blkb">'+L('block')+' '+t.block+' · '+esc(loc(DATA.blocks[t.block].name))+'</button> · '+typeLbl+'</div>'+(run.warn&&run.i==0?'<div class="note" style="margin:0 0 10px">'+esc(run.warn)+'</div>':'')+'<div class="qp">'+esc(loc(t.prompt))+(t.type=='fix'||t.type=='build'?trBtn(t):'')+'</div>'+(t.type=='fix'||t.type=='build'?trBox(t):'')+(t.type=='choice'||t.type=='fill'||t.type=='reflexive'?'<div class="q">'+(gapN(t)>1?gapHtml(t):esc(loc(t.text)))+trBtn(t)+'</div>'+trBox(t):'');
  if(t.note)h+='<div class="note">'+L('partOfSpeech')+esc(loc(t.note))+'</div>';
  if(t.type=='choice'||t.type=='reflexive'){shuffle(t.options).forEach(function(o){h+='<button class="opt" data-v="'+esc(o)+'">'+esc(o)+'</button>'})}
  else if(t.type=='fill'&&gapN(t)>1){h+=umRow()+'<button class="pri stick" id="chk">'+L('check')+'</button>'}
@@ -825,7 +946,7 @@ function answer(v,btn){
  var f='<div class="fb '+cls+'"><b>'+(g.s==1?L('correct'):g.s==0.5?L('almostHalf'):L('incorrect'))+'</b>';
  if(g.s<1)f+=L('reference')+esc(t.answers[0]);
  f+=fullSent(t)+gramHtml(t)+'<div class="h">'+esc(loc(t.hint))+'</div>'+trAlt(t);
- f+='</div><button class="pri'+(t.gram?' stick':'')+'" id="nx">'+(last?'Результат':L('next'))+'</button>';
+ f+='</div><button class="pri'+(t.gram?' stick':'')+'" id="nx">'+(last?L('result'):L('next'))+'</button>';
  document.getElementById('fb').innerHTML=f;
  document.getElementById('nx').onclick=next;
 }
@@ -837,14 +958,14 @@ function selfAsk(t,v,rec,last){document.getElementById('chk').style.display='non
   setMood(rec.s>0?'happy':'sad');
   var x=document.getElementById('sfb');x.className='fb '+(rec.s==1?'ok':rec.s==0.5?'half':'bad');
   x.innerHTML='<b>'+(rec.s==1?L('counted'):rec.s==0.5?L('halfPoint'):L('notCounted'))+'</b> '+L('refAnswer')+esc(t.answers[0])+gramHtml(t)+'<div class="h">'+esc(loc(t.hint))+'</div>'+trAlt(t);
-  var nb=document.createElement('button');nb.className='pri'+(t.gram?' stick':'');nb.textContent=last?'Результат':L('next');nb.onclick=next;document.getElementById('fb').appendChild(nb)}})}
+  var nb=document.createElement('button');nb.className='pri'+(t.gram?' stick':'');nb.textContent=last?L('result'):L('next');nb.onclick=next;document.getElementById('fb').appendChild(nb)}})}
 function next(){run.i++;if(run.i<run.q.length){save();show()}else finish()}
 function finish(){setView('result');tgBack(home);
- recordProgress();var sc=score(),h='<div class="frame"><small>Результат</small><div class="big">'+ofN(fmt(sc),run.res.length)+'</div><small>'+L('byBlocks')+'</small>';
+ recordProgress();var sc=score(),h='<div class="frame"><small>'+L('result')+'</small><div class="big">'+ofN(fmt(sc),run.res.length)+'</div><small>'+L('byBlocks')+'</small>';
  Object.keys(DATA.blocks).forEach(function(k){var r=run.res.filter(function(x){return x.t.block==k});if(r.length)h+='<div class="row"><span><span class="bltag">'+k+'</span> '+esc(loc(DATA.blocks[k].name))+'</span><span>'+ofN(fmt(r.reduce(function(a,x){return a+x.s},0)),r.length)+'</span></div>'});
  h+='</div>';
  var bad=run.res.filter(function(r){return r.s<1});
- if(bad.length){h+='<p><small>'+L('errReview',bad.length)+'</small></p>';bad.forEach(function(r){h+='<div class="err"><div class="mut">'+TYPE[LANG][r.t.type]+' · блок '+r.t.block+' · '+fmt(r.s)+(r.s==0?L('ptsFull'):L('ptsHalf'))+'</div>'+esc(loc(r.t.prompt))+' '+esc(loc(r.t.text))+'<br>'+L('yourAnswer')+esc(r.v)+'<br>'+L('refAnswer')+esc(r.t.answers[0])+'<div class="mut" style="margin-top:4px">'+esc(loc(r.t.hint))+'</div>'+(r.t.tr?'<div class="mut">'+esc(loc(r.t.tr))+'</div>':'')+(r.t.alt?'<div class="mut">'+esc(loc(r.t.alt))+'</div>':'')+'</div>'})}
+ if(bad.length){h+='<p><small>'+L('errReview',bad.length)+'</small></p>';bad.forEach(function(r){h+='<div class="err"><div class="mut">'+TYPE[LANG][r.t.type]+' · '+L('block').toLowerCase()+' '+r.t.block+' · '+fmt(r.s)+(r.s==0?L('ptsFull'):L('ptsHalf'))+'</div>'+esc(loc(r.t.prompt))+' '+esc(loc(r.t.text))+'<br>'+L('yourAnswer')+esc(r.v)+'<br>'+L('refAnswer')+esc(r.t.answers[0])+'<div class="mut" style="margin-top:4px">'+esc(loc(r.t.hint))+'</div>'+(r.t.tr?'<div class="mut">'+esc(loc(r.t.tr))+'</div>':'')+(r.t.alt?'<div class="mut">'+esc(loc(r.t.alt))+'</div>':'')+'</div>'})}
  else h+='<div class="frame"><p style="margin:0">'+L('noErrors')+'</p></div>';
  h+='<button class="pri" id="again">'+L('again')+'</button><button class="sec" id="home">'+L('toHome')+'</button>';
  render(h);run.done=true;var keep=run;run=null;saved=null;save();run=keep;
@@ -878,12 +999,12 @@ function wSaveRun(W){csSet(wPre()+'run',W.run?JSON.stringify(W.run):'')}
 function wR(W){return W.tmp||W.run}
 function wHideToggle(W,id){if(W.hid[id])delete W.hid[id];else W.hid[id]=1;csSet(wPre()+'hide',Object.keys(W.hid).map(wNum).join(','))}
 function wList(W,k){return W.words.filter(function(w){var p=W.p[w.id];if(k=='hid'||W.hid[w.id])return k=='hid'&&!!W.hid[w.id];return k=='all'||(k=='new'?wNum(w.id)>=W.from:!!p&&!!p[1])})}
-function wMeans(w){return w[LANG].toLowerCase().replace(/\([^)]*\)/g,'').split(/[,;]/).map(function(s){return s.trim()}).filter(Boolean)}
+function wMeans(w){return loc(w).toLowerCase().replace(/\([^)]*\)/g,'').split(/[,;]/).map(function(s){return s.trim()}).filter(Boolean)}
 function wOpts(W,w){var m=wMeans(w),same=[],other=[];
  shuffle(W.words).forEach(function(x){if(x.id==w.id||W.hid[x.id]||wMeans(x).some(function(t){return m.indexOf(t)>=0}))return;(x.pos==w.pos?same:other).push(x)});
  return shuffle([w].concat(same.concat(other).slice(0,3)))}
-function wCard(w,sp){return '<div class="h"><b>'+esc(w.de)+'</b>'+(sp?spk(w.de):'')+(w.pl?', '+esc(w.pl):'')+(w.gov?' ('+esc(w.gov)+')':'')+' — '+esc(w[LANG])+'</div>'}
-function wEx(w){return w.ex?'<div class="h" style="margin-top:8px"><i>'+esc(w.ex.de)+'</i>'+spk(w.ex.de)+'<br><span style="color:var(--tx2)">'+esc(w.ex[LANG])+'</span></div>':''}
+function wCard(w,sp){return '<div class="h"><b>'+esc(w.de)+'</b>'+(sp?spk(w.de):'')+(w.pl?', '+esc(w.pl):'')+(w.gov?' ('+esc(w.gov)+')':'')+' — '+esc(loc(w))+'</div>'}
+function wEx(w){return w.ex?'<div class="h" style="margin-top:8px"><i>'+esc(w.ex.de)+'</i>'+spk(w.ex.de)+'<br><span style="color:var(--tx2)">'+esc(loc(w.ex))+'</span></div>':''}
 function wScore(r){return '✓ '+r.ok+' · ✗ '+r.bad}
 function wGo(k,box){var W=wLvl();
  function go(){var q=shuffle(wList(W,k)).map(function(w){return wNum(w.id)});if(!q.length)return words();
@@ -898,7 +1019,7 @@ function wGo(k,box){var W=wLvl();
 function bindGo(k,box){box.querySelector('button').onclick=function(){haptic();wGo(k,box)}}
 function words(){setView('words');tgBack(home);
  if(!WC[LEVEL])render(loaderHtml());
- wLoad(function(W){var h='<button class="lnk" id="bk">← Назад</button><h1 style="margin-top:6px">'+L('wordsTitle')+' · '+LEVELS[LEVEL].label+'</h1>';
+ wLoad(function(W){var h='<button class="lnk" id="bk">← '+L('back')+'</button><h1 style="margin-top:6px">'+L('wordsTitle')+' · '+LEVELS[LEVEL].label+'</h1>';
   if(!W.words.length){render(h+'<div class="frame"><p class="mut" style="margin:0">'+L('wNoBank')+'</p></div>');document.getElementById('bk').onclick=home;return}
   W.tmp=null;
   h+='<div class="frame"><div class="wst">';
@@ -919,7 +1040,7 @@ function words(){setView('words');tgBack(home);
   document.querySelectorAll('#segMode button').forEach(function(b){b.onclick=function(){WMODE=b.dataset.m;csSet('dg_wmode',WMODE);
    document.querySelectorAll('#segMode button').forEach(function(x){x.className=x===b?'on':''});segMove('segMode')}})})}
 function wListScr(k){setView('words');tgBack(words);var W=wLvl(),ws=wList(W,k);
- var h='<button class="lnk" id="bk">← Назад</button><h1 style="margin-top:6px">'+L({all:'wAll',new:'wNew',err:'wErr',hid:'wHid'}[k])+' · '+ws.length+'</h1>';
+ var h='<button class="lnk" id="bk">← '+L('back')+'</button><h1 style="margin-top:6px">'+L({all:'wAll',new:'wNew',err:'wErr',hid:'wHid'}[k])+' · '+ws.length+'</h1>';
  if(k!='all'&&k!='hid'&&ws.length)h+='<div id="wgow"><button class="pri">'+L('wTestBtn')+'</button></div>';
  if(k!='hid'&&ws.length)h+='<button class="sec" id="wcopy">'+L('wCopy')+'</button>';
  if(k=='hid'&&ws.length)h+='<p class="mut">'+L('wHidHint')+'</p><button class="pri" id="wcopy">'+L('wCopy')+'</button>';
@@ -927,7 +1048,7 @@ function wListScr(k){setView('words');tgBack(words);var W=wLvl(),ws=wList(W,k);
  render(h);document.getElementById('bk').onclick=words;
  var b=document.getElementById('wgow');if(b)bindGo(k,b);
  document.querySelectorAll('.wun').forEach(function(x){x.onclick=function(){haptic();wHideToggle(W,x.dataset.id);wListScr(k)}});
- var c=document.getElementById('wcopy');if(c)c.onclick=function(){haptic();wCopy(k=='hid'?LEVELS[LEVEL].label+'\n'+ws.map(function(w){return w.id+' '+w.de+' — '+w[LANG]}).join('\n'):ws.map(function(w){return w.de+' — '+w[LANG]}).join('\n'))}}
+ var c=document.getElementById('wcopy');if(c)c.onclick=function(){haptic();wCopy(k=='hid'?LEVELS[LEVEL].label+'\n'+ws.map(function(w){return w.id+' '+w.de+' — '+loc(w)}).join('\n'):ws.map(function(w){return w.de+' — '+loc(w)}).join('\n'))}}
 function wCopy(t){function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();toast(L('wCopied'))}
  if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){toast(L('wCopied'))},fb);else fb()}
 function wShow(){var W=wLvl(),r=wR(W),back=W.tmp?wFinish:words;
@@ -935,21 +1056,22 @@ function wShow(){var W=wLvl(),r=wR(W),back=W.tmp?wFinish:words;
  if(!r.q.length)return wFinish();
  setView('quiz');var w=W.byId['W'+r.q[0]],dir=WDIR=='mix'?(Math.random()<.5?'to':'from'):WDIR;wcur=w;
  var h='<div class="qtop">'+robotHtml('think','rbot-sm')+'<div id="cxw"><button class="lnk" id="wend">'+L(W.tmp?'wFinish':'wPause')+'</button></div></div><div class="frame"><div class="top"><span id="wsc">'+wScore(r)+'</span><span>'+ofN(r.t-r.q.length+1,r.t)+'</span></div>';
- h+='<div class="qp">'+L(dir=='to'?'wAskTo':'wAskFrom')+'</div><div class="q">'+esc(dir=='to'?w[LANG]:w.de)+(dir=='to'?'':spk(w.de))+'</div>';
+ h+='<div class="qp">'+L(dir=='to'?'wAskTo':'wAskFrom')+'</div><div class="q">'+esc(dir=='to'?loc(w):w.de)+(dir=='to'?'':spk(w.de))+'</div>';
  if(WMODE=='type')h+='<input type="text" id="in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+L('answerPh')+'">'+(dir=='to'?umRow():'')+'<button class="pri stick" id="chk">'+L('check')+'</button>';
- else wOpts(W,w).forEach(function(o){h+='<button class="opt" data-id="'+o.id+'">'+esc(dir=='to'?o.de:o[LANG])+'</button>'});
+ else wOpts(W,w).forEach(function(o){h+='<button class="opt" data-id="'+o.id+'">'+esc(dir=='to'?o.de:loc(o))+'</button>'});
  h+='<div id="fb"></div></div>';render(h);
  tgBack(back);document.getElementById('wend').onclick=back;
  if(WMODE=='type')return wInput(w,dir);
  document.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){wAnswer(b)}})}
 function wNorm(s){return norm(s).replace(/ё/g,'е')}
-function wMatch(w,dir,v){v=wNorm(v);return dir=='to'?v==wNorm(w.de):wMeans(w).concat([w[LANG]]).some(function(m){return wNorm(m)==v})}
+function wBare(s){s=wNorm(s);return LANG=='en'?s.replace(/^(to|the|an?) /,''):s}
+function wMatch(w,dir,v){return dir=='to'?wNorm(v)==wNorm(w.de):wMeans(w).concat([loc(w)]).some(function(m){return wBare(m)==wBare(v)})}
 function wInput(w,dir){var el=document.getElementById('in'),c=document.getElementById('chk');el.focus();umBind(el);
  el.onkeydown=function(e){if(e.key=='Enter')c.click()};
  c.onclick=function(){var v=el.value.trim();if(!v){el.style.borderColor='var(--bad)';return}
   el.disabled=true;c.style.display='none';document.querySelectorAll('.um').forEach(function(u){u.remove()});
   if(wMatch(w,dir,v))return wResult(true);
-  document.getElementById('fb').innerHTML='<div class="fb half"><b>'+L('compareRef')+'</b><div class="h">'+L('yourAnswer')+esc(v)+'</div><div class="h">'+L('refAnswer')+esc(dir=='to'?w.de:w[LANG])+'</div><div class="sa"><button data-s="1">'+L('saCorrect')+'</button><button data-s="0">'+L('saWrong')+'</button></div></div>';
+  document.getElementById('fb').innerHTML='<div class="fb half"><b>'+L('compareRef')+'</b><div class="h">'+L('yourAnswer')+esc(v)+'</div><div class="h">'+L('refAnswer')+esc(dir=='to'?w.de:loc(w))+'</div><div class="sa"><button data-s="1">'+L('saCorrect')+'</button><button data-s="0">'+L('saWrong')+'</button></div></div>';
   document.querySelectorAll('.sa button').forEach(function(b){b.onclick=function(){wResult(b.dataset.s=='1')}})}}
 function wAnswer(btn){var w=wcur;
  document.querySelectorAll('.opt').forEach(function(b){b.disabled=true;if(b.dataset.id==w.id)b.classList.add('ok');else if(b===btn)b.classList.add('bad')});
@@ -978,7 +1100,7 @@ csGet(['dg_uml','dg_theme','dg_level','dg_lang','dg_wdir','dg_wmode'],function(r
  WDIR=['to','from','mix'].indexOf(res.dg_wdir)>=0?res.dg_wdir:'mix';
  UM=res.dg_uml=='1';
  setTheme(['classic','lavender','liquid','aurora','grid'].indexOf(res.dg_theme)>=0?res.dg_theme:'aurora');
- setLang(res.dg_lang=='ru'||res.dg_lang=='uk'?res.dg_lang:detectLang());
+ setLang(I18N[res.dg_lang]?res.dg_lang:detectLang());
  LINK=linkGet();var lv=LINK&&LINK.lvl||(res.dg_level=='a1a2'?'a1a2':'a2b2');if(lv!=(res.dg_level||'a2b2'))csSet('dg_level',lv);
  loadLevel(lv,init);
 });
